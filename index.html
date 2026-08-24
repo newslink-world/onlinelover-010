@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Lover | বডি ল্যাঙ্গুয়েজ ও ব্যক্তিত্ব</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #030308;
+            --card-bg: rgba(13, 13, 24, 0.92);
+            --accent-pink: #ff0055;
+            --accent-purple: #7928ca;
+            --accent-cyan: #00f2fe;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --radius: 20px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(121, 40, 202, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(255, 0, 85, 0.2) 0%, transparent 40%);
+            background-attachment: fixed;
+            line-height: 1.7;
+            padding-bottom: 40px;
+        }
+
+        .progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(255, 255, 255, 0.05); z-index: 1000; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple), var(--accent-cyan)); width: 0%; transition: width 0.1s linear; }
+
+        .top-news-nav {
+            background: rgba(7, 9, 15, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky; top: 0; z-index: 999; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .channel-brand { font-size: 24px; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .channel-brand span { color: var(--accent-pink); }
+        .live-tag { background: var(--accent-pink); color: #fff; padding: 2px 10px; border-radius: 50px; font-size: 12px; font-weight: 700; animation: pulse 1.5s infinite; }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        .container { max-width: 880px; margin: 24px auto 0; padding: 0 16px; }
+
+        .article-card {
+            background: var(--card-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius); box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9);
+            overflow: hidden; position: relative;
+        }
+
+        .article-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple), var(--accent-cyan)); z-index: 5; }
+
+        .hero-banner {
+            position: relative; width: 100%; height: 420px;
+            background: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            display: flex; align-items: flex-end;
+        }
+
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 3, 8, 0.2) 0%, rgba(3, 3, 8, 0.98) 100%); }
+        .hero-content { position: relative; z-index: 2; padding: 36px; width: 100%; }
+
+        .badge-wrapper { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .badge { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.15); color: var(--text-primary); padding: 6px 14px; border-radius: 50px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+        .badge-red { border-color: var(--accent-pink); color: #ff3377; }
+        .badge-cyan { border-color: var(--accent-cyan); color: #00f2fe; }
+
+        .headline { font-size: 32px; font-weight: 800; line-height: 1.35; color: #ffffff; text-shadow: 0 4px 12px rgba(0,0,0,0.8); }
+
+        .meta-bar { display: flex; justify-content: space-between; align-items: center; padding: 16px 36px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.01); flex-wrap: wrap; gap: 12px; }
+        .meta-stats { display: flex; gap: 24px; color: var(--text-secondary); font-size: 14px; }
+
+        .content-body { padding: 36px; }
+        .lead-paragraph { font-size: 19px; line-height: 1.8; color: #e2e8f0; margin-bottom: 28px; }
+
+        .collapsible-wrapper { max-height: 0; overflow: hidden; transition: max-height 0.8s cubic-bezier(0, 1, 0, 1), opacity 0.5s ease; opacity: 0; }
+        .collapsible-wrapper.active { max-height: 3500px; opacity: 1; }
+
+        .feature-card { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-left: 4px solid var(--accent-pink); border-radius: 0 12px 12px 0; padding: 24px; margin-bottom: 20px; transition: all 0.3s ease; }
+        .feature-card:hover { background: rgba(255, 255, 255, 0.04); transform: translateX(6px); box-shadow: -4px 0 20px rgba(255, 0, 85, 0.15); }
+        .feature-card h3 { font-size: 20px; color: var(--accent-cyan); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .feature-card p { color: #cbd5e1; font-size: 16px; }
+
+        .solution-box { background: linear-gradient(135deg, rgba(121, 40, 202, 0.12), rgba(255, 0, 85, 0.12)); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 28px; margin-top: 28px; }
+        .solution-box h4 { color: #fff; font-size: 20px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+
+        .action-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; margin-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); flex-wrap: wrap; gap: 20px; }
+        .btn-glow { background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple)); color: #ffffff; border: none; padding: 14px 34px; border-radius: 50px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 0 20px rgba(255, 0, 85, 0.35); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 10px; }
+        .btn-glow:hover { box-shadow: 0 0 30px rgba(255, 0, 85, 0.7); transform: translateY(-2px); }
+
+        .interaction-group { display: flex; gap: 16px; }
+        .icon-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-secondary); width: 48px; height: 48px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; font-size: 18px; transition: all 0.3s ease; }
+        .icon-btn:hover, .icon-btn.active { background: rgba(255, 0, 85, 0.15); color: var(--accent-pink); border-color: var(--accent-pink); transform: translateY(-2px); }
+
+        .ad-modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 99999; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .ad-modal-overlay.active { opacity: 1; visibility: visible; }
+        .ad-box { width: 88vw; max-width: 900px; height: 80vh; background: #000; border-radius: 16px; position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 0, 85, 0.15); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .ad-iframe { width: 100%; height: 100%; border: none; background: #fff; }
+
+        .floating-skip-bar { position: absolute; top: 14px; right: 14px; z-index: 10; display: flex; align-items: center; gap: 10px; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(10px); padding: 8px 18px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .timer-badge { font-size: 13px; font-weight: 700; color: var(--accent-pink); background: rgba(255, 0, 85, 0.15); padding: 2px 8px; border-radius: 12px; }
+        .skip-btn { background: none; border: none; color: #94a3b8; font-size: 14px; font-weight: 600; cursor: not-allowed; display: flex; align-items: center; gap: 6px; transition: all 0.3s ease; }
+        .skip-btn.ready { color: #ffffff; cursor: pointer; }
+        .skip-btn.ready:hover { color: var(--accent-cyan); }
+
+        .footer-link { text-align: center; margin-top: 24px; font-size: 14px; color: var(--text-secondary); }
+        .footer-link a { color: var(--accent-pink); text-decoration: none; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            body { padding-bottom: 20px; }
+            .hero-banner { height: 320px; }
+            .headline { font-size: 24px; }
+            .content-body { padding: 20px; }
+            .ad-box { width: 95vw; height: 82vh; }
+            .action-footer { flex-direction: column; align-items: stretch; }
+            .btn-glow { width: 100%; justify-content: center; }
+            .interaction-group { justify-content: space-around; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <nav class="top-news-nav">
+        <a href="https://online-lover.com" class="channel-brand" target="_blank"><i class="fa-solid fa-heart" style="color: var(--accent-pink);"></i> Online <span>Lover</span></a>
+        <span class="live-tag"><i class="fa-solid fa-user-ninja"></i> পার্সোনালিটি হ্যাকস</span>
+    </nav>
+
+    <div class="container">
+        <article class="article-card">
+            <header class="hero-banner">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="badge-wrapper">
+                        <span class="badge badge-red"><i class="fa-solid fa-user-check"></i> বডি ল্যাঙ্গুয়েজ</span>
+                        <span class="badge badge-cyan"><i class="fa-solid fa-crown"></i> আত্মবিশ্বাস</span>
+                    </div>
+                    <h1 class="headline">বডি ল্যাঙ্গুয়েজের ৩টি ভুলেই কি সম্মান হারাচ্ছেন? মানুষের মন জয় করার সিক্রেট কোড!</h1>
+                </div>
+            </header>
+
+            <div class="meta-bar">
+                <div class="meta-stats">
+                    <span><i class="fa-regular fa-calendar"></i> ২৫ আগস্ট, ২০২৬</span>
+                    <span><i class="fa-regular fa-clock"></i> ৪ মিনিট পাঠ</span>
+                </div>
+            </div>
+
+            <main class="content-body">
+                <p class="lead-paragraph">
+                    আমরা মুখের কথায় যা বলি, তার চেয়ে অনেক বেশি কথা বলে আমাদের শরীর। অজান্তেই বডি ল্যাঙ্গুয়েজের ছোট কিছু ভুল অন্যদের চোখে আমাদের ব্যক্তিত্বকে দুর্বল বা অনির্ভরযোগ্য করে তোলে। জানুন কোন ৩টি ভুল এড়ানো জরুরি এবং মানুষের মনে নিজের জন্য গভীর সম্মান তৈরি করার সঠিক কৌশল।
+                </p>
+
+                <div class="collapsible-wrapper" id="articleContent">
+                    <div class="feature-card">
+                        <h3><i class="fa-solid fa-user-xmark"></i> ১. কাঁধ ঝুঁকিয়ে বসা বা হাঁটা (Slouching Posture)</h3>
+                        <p>ঝুঁকে থাকা শরীর মস্তিষ্কে অসচেতনতা ও আত্মবিশ্বাসের অভাবের বার্তা দেয়। সবসময় মেরুদণ্ড সোজা ও কাঁধ হালকা রিল্যাক্সড রেখে কথা বলুন—এটি মুহূর্তেই ব্যক্তিত্বে লিডারশিপ ভাইব নিয়ে আসে।</p>
+                    </div>
+
+                    <div class="feature-card" style="border-left-color: var(--accent-purple);">
+                        <h3><i class="fa-solid fa-mobile-screen-button"></i> ২. কথা বলার সময় ঘন ঘন ফোন স্পর্শ বা চোখের দৃষ্টি সরানো</h3>
+                        <p>অন্যের সাথে কথা বলার সময় বার বার ফোনের দিকে তাকানো বা চোখ সরিয়ে নেওয়া অনাগ্রহ প্রকাশ করে। কথা বলার সময় অন্তত ৬০-৭০% সময় সরাসরি চোখ মিলিয়ে কথা বলা সম্মানের লক্ষণ।</p>
+                    </div>
+
+                    <div class="feature-card" style="border-left-color: var(--accent-cyan);">
+                        <h3><i class="fa-solid fa-hand-fist"></i> ৩. হাত ঢেকে রাখা বা ঘন ঘন মুখে হাত দেওয়া</h3>
+                        <p>পকেটে হাত গুঁজে রাখা বা কথা বলার সময় ঘন ঘন মুখ ছোঁয়া নার্ভাসনেস ও সত্য গোপন করার সিগন্যাল দেয়। সাবলীলভাবে খোলা হাত ব্যবহার করে কথা বলুন।</p>
+                    </div>
+
+                    <div class="solution-box">
+                        <h4><i class="fa-solid fa-wand-magic-sparkles"></i> মন জয় করার সিক্রেট কোড:</h4>
+                        <p style="color: #cbd5e1;">১. **স্মাইল উইথ ডিলে (Delayed Smile):** কারো দিকে তাকিয়ে সাথে সাথে না হেসে ১ সেকেন্ড বিরতি দিয়ে ধীরে হালকা মুচকি হাসুন। এটি আপনার হাসিটিকে আরও আন্তরিক করে তোলে।<br>২. **স্থিরতা (Stillness):** কথা বলার সময় অপ্রয়োজনীয় শরীরের নড়াচড়া বন্ধ রাখুন, এটি আপনার কথাকে আরও ওজনদার করে।</p>
+                    </div>
+                </div>
+
+                <footer class="action-footer">
+                    <button class="btn-glow" id="readArticleBtn">
+                        <span id="btnText">সম্পূর্ণ আর্টিকেল পড়ুন</span>
+                        <i class="fa-solid fa-arrow-right" id="btnIcon"></i>
+                    </button>
+
+                    <div class="interaction-group">
+                        <button class="icon-btn" id="likeBtn" title="পছন্দ করুন"><i class="fa-solid fa-heart"></i></button>
+                        <button class="icon-btn" title="বুকমার্ক করুন"><i class="fa-solid fa-bookmark"></i></button>
+                        <button class="icon-btn" title="শেয়ার করুন"><i class="fa-solid fa-share-nodes"></i></button>
+                    </div>
+                </footer>
+            </main>
+        </article>
+
+        <div class="footer-link">
+            &copy; ২০২৬ <a href="https://online-lover.com" target="_blank">Online Lover</a> | সর্বস্বত্ব সংরক্ষিত
+        </div>
+    </div>
+
+    <div class="ad-modal-overlay" id="adModal">
+        <div class="ad-box">
+            <div class="floating-skip-bar">
+                <span class="timer-badge" id="timerBadge">১০s</span>
+                <button class="skip-btn" id="skipAdBtn" disabled>
+                    <span id="skipBtnText">অপেক্ষা করুন</span>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <iframe class="ad-iframe" id="adIframe" src=""></iframe>
+        </div>
+    </div>
+
+    <script>
+        const adsterraLink = "https://www.profitableratecpmnetwork.com/p2umsus7?key=bb68eddead2409e54480dc8859b3c8fe";
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("progressBar").style.width = ((winScroll / height) * 100) + "%";
+        });
+
+        const readArticleBtn = document.getElementById('readArticleBtn');
+        const articleContent = document.getElementById('articleContent');
+        const adModal = document.getElementById('adModal');
+        const adIframe = document.getElementById('adIframe');
+        const skipAdBtn = document.getElementById('skipAdBtn');
+        const skipBtnText = document.getElementById('skipBtnText');
+        const timerBadge = document.getElementById('timerBadge');
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+        const likeBtn = document.getElementById('likeBtn');
+
+        let isUnlocked = false;
+
+        readArticleBtn.addEventListener('click', () => {
+            if (!isUnlocked) {
+                adIframe.src = adsterraLink;
+                adModal.classList.add('active');
+                
+                let time = 10;
+                skipAdBtn.disabled = true;
+                skipAdBtn.classList.remove('ready');
+                timerBadge.style.display = 'inline-block';
+                timerBadge.textContent = time + 's';
+                skipBtnText.textContent = 'অপেক্ষা করুন';
+
+                const timer = setInterval(() => {
+                    time--;
+                    if(time > 0) {
+                        timerBadge.textContent = time + 's';
+                    } else {
+                        clearInterval(timer);
+                        timerBadge.style.display = 'none';
+                        skipBtnText.textContent = 'স্কিপ করুন';
+                        skipAdBtn.disabled = false;
+                        skipAdBtn.classList.add('ready');
+                    }
+                }, 1000);
+            } else {
+                articleContent.classList.toggle('active');
+                if(articleContent.classList.contains('active')) {
+                    btnText.textContent = 'সংক্ষেপ করুন';
+                    btnIcon.className = 'fa-solid fa-arrow-up';
+                } else {
+                    btnText.textContent = 'সম্পূর্ণ আর্টিকেল পড়ুন';
+                    btnIcon.className = 'fa-solid fa-arrow-down';
+                }
+            }
+        });
+
+        skipAdBtn.addEventListener('click', () => {
+            if (!skipAdBtn.disabled) {
+                adModal.classList.remove('active');
+                articleContent.classList.add('active');
+                adIframe.src = "";
+                isUnlocked = true;
+                btnText.textContent = 'সংক্ষেপ করুন';
+                btnIcon.className = 'fa-solid fa-arrow-up';
+            }
+        });
+
+        likeBtn.addEventListener('click', () => {
+            likeBtn.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
